@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+section_a/out/
+section_b/outputs/
+section_b/preds*.jsonl
+*.zip
+.ipynb_checkpoints/
