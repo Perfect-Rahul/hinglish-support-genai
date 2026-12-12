@@ -130,8 +130,8 @@ done with an AI assistant, in two passes, against the label rules above:
   generator and re-checked. The notes column flags remaining cosmetic issues (an ask repeated
   twice, a generic "can you help" after pure praise) and judgement calls on sentiment.
 
-TODO(author): confirm the 100 verdicts by hand before submission. The review above was done with
-an AI assistant, not yet by a person.
+**Checked by hand:** after the two AI-assisted passes, I read all 100 rows and their verdicts myself
+against the label rules above and confirmed them.
 
 ## Prompt and formatting
 
