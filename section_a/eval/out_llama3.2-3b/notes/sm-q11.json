@@ -1,0 +1,228 @@
+{
+ "case_id": "sm-q11",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "refund_ids": [
+     "R0752"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "refund_status",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Refund not received yet",
+    "kb_article_ids": [
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "The refund for order R0752 has not been processed yet. Please check the refund status again after 24 hours."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "refund_status"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1188",
+    "order_id": "O5061",
+    "found": true,
+    "order_status": "shipped",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [
+     "R0752"
+    ],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "The order O5061 was shipped on 2026-11-26. The refund R0752 has not been processed yet."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5061"
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize and prioritize the refund request R0752",
+   "inputs": {
+    "message": "Mera refund R0752 abhi tak account me nahi aaya, 5 din ho gaye. Status batao please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "refund_ids": [
+      "R0752"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "refund_ids": [
+        "R0752"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "refund_status",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Refund not received yet",
+    "kb_article_ids": [
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "The refund for order R0752 has not been processed yet. Please check the refund status again after 24 hours."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "Mera refund R0752 abhi tak account me nahi aaya, 5 din ho gaye. Status batao please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "refund_ids": [
+      "R0752"
+     ]
+    },
+    "category": "refund_status",
+    "triage": "Refund not received yet",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "refund_ids": [
+        "R0752"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "refund_status",
+       "priority_hint": "P3",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Refund not received yet",
+       "kb_article_ids": [
+        "KB-025"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "The refund for order R0752 has not been processed yet. Please check the refund status again after 24 hours."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "refund_status"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1188",
+    "order_id": "O5061",
+    "found": true,
+    "order_status": "shipped",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [
+     "R0752"
+    ],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "The order O5061 was shipped on 2026-11-26. The refund R0752 has not been processed yet."
+   }
+  }
+ ]
+}

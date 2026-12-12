@@ -1,0 +1,594 @@
+{
+ "case_id": "sm-q05",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5281"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "late_delivery",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5281 delivered late, no item received",
+    "kb_article_ids": [
+     "KB-005",
+     "KB-013"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Order was delivered late, customer should contact support for refund and replacement."
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "category_corrected",
+   "value": {
+    "from": "late_delivery",
+    "to": "missing_item"
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "missing_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1234",
+    "order_id": "O5281",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5281 delivered, missing items: 1 x P001"
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1159",
+    "order_id": "O5281",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5281 delivered, missing items: 1 x P001"
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5281"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-BK-202",
+      "qty": 2
+     },
+     {
+      "sku": "SM-MT-501",
+      "qty": 1
+     },
+     {
+      "sku": "SM-SN-701",
+      "qty": 1
+     }
+    ],
+    "whole_order": true
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 0.0,
+    "escalate": false,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as late_delivery",
+   "inputs": {
+    "message": "App pe order O5281 delivered dikha raha hai lekin mujhe kuch bhi nahi mila. Pura order missing hai, kal raat se wait kar rahi hoon.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5281"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5281"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "late_delivery",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5281 delivered late, no item received",
+    "kb_article_ids": [
+     "KB-005",
+     "KB-013"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Order was delivered late, customer should contact support for refund and replacement."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "App pe order O5281 delivered dikha raha hai lekin mujhe kuch bhi nahi mila. Pura order missing hai, kal raat se wait kar rahi hoon.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5281"
+     ]
+    },
+    "category": "missing_item",
+    "triage": "Order O5281 delivered late, no item received",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5281"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "late_delivery",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5281 delivered late, no item received",
+       "kb_article_ids": [
+        "KB-005",
+        "KB-013"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Order was delivered late, customer should contact support for refund and replacement."
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "category_corrected",
+      "value": {
+       "from": "late_delivery",
+       "to": "missing_item"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1234",
+    "order_id": "O5281",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5281 delivered, missing items: 1 x P001"
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Fetch order O5281 with its line items (order_get), then map the complaint to its lines.",
+   "inputs": {
+    "message": "App pe order O5281 delivered dikha raha hai lekin mujhe kuch bhi nahi mila. Pura order missing hai, kal raat se wait kar rahi hoon.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5281"
+     ]
+    },
+    "category": "missing_item",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5281"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "late_delivery",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5281 delivered late, no item received",
+       "kb_article_ids": [
+        "KB-005",
+        "KB-013"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Order was delivered late, customer should contact support for refund and replacement."
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "category_corrected",
+      "value": {
+       "from": "late_delivery",
+       "to": "missing_item"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1234",
+       "order_id": "O5281",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "P001",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5281 delivered, missing items: 1 x P001"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1159",
+    "order_id": "O5281",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "P001",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5281 delivered, missing items: 1 x P001"
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Decide eligibility, refund amount and escalation for the claimed items.",
+   "inputs": {
+    "order_id": "O5281",
+    "customer_id": "C1159",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-BK-202",
+      "qty": 2
+     },
+     {
+      "sku": "SM-MT-501",
+      "qty": 1
+     },
+     {
+      "sku": "SM-SN-701",
+      "qty": 1
+     }
+    ],
+    "whole_order": true,
+    "order_items": [
+     {
+      "sku": "SM-BK-202",
+      "name": "Ladi Pav (6 pcs)",
+      "perishable": 1,
+      "qty": 2
+     },
+     {
+      "sku": "SM-MT-501",
+      "name": "Farm Eggs (12)",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-SN-701",
+      "name": "Bhakarwadi 250g",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "App pe order O5281 delivered dikha raha hai lekin mujhe kuch bhi nahi mila. Pura order missing hai, kal raat se wait kar rahi hoon.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5281"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "late_delivery",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5281 delivered late, no item received",
+       "kb_article_ids": [
+        "KB-005",
+        "KB-013"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Order was delivered late, customer should contact support for refund and replacement."
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "category_corrected",
+      "value": {
+       "from": "late_delivery",
+       "to": "missing_item"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1234",
+       "order_id": "O5281",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "P001",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5281 delivered, missing items: 1 x P001"
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1159",
+       "order_id": "O5281",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "P001",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5281 delivered, missing items: 1 x P001"
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5281"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-BK-202",
+         "qty": 2
+        },
+        {
+         "sku": "SM-MT-501",
+         "qty": 1
+        },
+        {
+         "sku": "SM-SN-701",
+         "qty": 1
+        }
+       ],
+       "whole_order": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 0.0,
+    "escalate": false,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ]
+}

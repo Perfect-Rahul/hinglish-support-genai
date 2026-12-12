@@ -1,0 +1,377 @@
+{
+ "case_id": "sm-q18",
+ "as_of": "2026-12-03T09:30:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5297"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-03T09:30:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Surmai from O5297 arrived spoiled",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-022"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "An item delivered past its expiry date, or with less than one third of its shelf life left, is treated as a damaged item. Ask for the batch or expiry date printed on the pack."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "found": true,
+    "order_id": "O5297",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-503",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Surmai Steaks 500g (1)"
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5297"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-MT-503",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 520.0,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item and set priority as high",
+   "inputs": {
+    "message": "The surmai from O5297 smelled off when I opened the pack this morning, could not cook it at all.",
+    "as_of": "2026-12-03T09:30:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5297"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5297"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-03T09:30:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Surmai from O5297 arrived spoiled",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-022"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "An item delivered past its expiry date, or with less than one third of its shelf life left, is treated as a damaged item. Ask for the batch or expiry date printed on the pack."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "The surmai from O5297 smelled off when I opened the pack this morning, could not cook it at all.",
+    "as_of": "2026-12-03T09:30:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5297"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Surmai from O5297 arrived spoiled",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5297"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-03T09:30:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P3",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Surmai from O5297 arrived spoiled",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-022"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "An item delivered past its expiry date, or with less than one third of its shelf life left, is treated as a damaged item. Ask for the batch or expiry date printed on the pack."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "found": true,
+    "order_id": "O5297",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-503",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Surmai Steaks 500g (1)"
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Decide eligibility, refund amount and escalation for the claimed items.",
+   "inputs": {
+    "order_id": "O5297",
+    "customer_id": "C1128",
+    "as_of": "2026-12-03T09:30:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-503",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-MT-503",
+      "name": "Surmai Steaks 500g",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-409",
+      "name": "Lemon (6 pcs)",
+      "perishable": 1,
+      "qty": 1
+     }
+    ],
+    "message": "The surmai from O5297 smelled off when I opened the pack this morning, could not cook it at all.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5297"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-03T09:30:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P3",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Surmai from O5297 arrived spoiled",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-022"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "An item delivered past its expiry date, or with less than one third of its shelf life left, is treated as a damaged item. Ask for the batch or expiry date printed on the pack."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "found": true,
+       "order_id": "O5297",
+       "claimed_items": [
+        {
+         "sku": "SM-MT-503",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Surmai Steaks 500g (1)"
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5297"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-MT-503",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 520.0,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ]
+}

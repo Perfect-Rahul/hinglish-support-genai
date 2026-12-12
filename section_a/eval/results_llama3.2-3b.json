@@ -1,0 +1,814 @@
+{
+  "model": "llama3.2:3b",
+  "llm_base_url": "http://localhost:11434/v1",
+  "run_at": "2026-12-12T13:00:56+00:00",
+  "n_cases": 20,
+  "answer_accuracy": 0.75,
+  "correct_abstained": 1.0,
+  "correct_abstained_count": "4/4",
+  "sub_agent_accuracy": 1.0,
+  "tool_choice_accuracy": 0.9,
+  "citation_accuracy": 0.9,
+  "citation_precision": 0.661,
+  "field_accuracy_on_answered": {
+    "category": 0.812,
+    "priority": 0.938,
+    "refund_eligible": 0.938,
+    "refund_amount_inr": 0.75
+  },
+  "per_case": [
+    {
+      "case_id": "sm-q01",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 198.85,
+          "got": 99.42
+        }
+      },
+      "correct": false,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-021",
+        "orders:O5172"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q02",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P3",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": false,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": null,
+          "got": null
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-012",
+        "KB-026",
+        "KB-029",
+        "orders:O5096"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q03",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 2311.58,
+          "got": 2476.69
+        }
+      },
+      "correct": false,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "tools_ok": false,
+      "citations": [
+        "KB-012",
+        "KB-013",
+        "KB-029",
+        "orders:O5243"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q04",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P3",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": false,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": null,
+          "got": null
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "compute_refund_amount",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "tools_ok": false,
+      "citations": [
+        "KB-002",
+        "KB-012",
+        "KB-029",
+        "orders:O5034"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q05",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "missing_item",
+          "got": "missing_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 261.0,
+          "got": 261.0
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-005",
+        "KB-013",
+        "orders:O5281"
+      ],
+      "citations_ok": false,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q06",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "wrong_item",
+          "got": "wrong_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 633.67,
+          "got": 633.67
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-004",
+        "KB-016",
+        "KB-025",
+        "orders:O5150"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q07",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "wrong_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 178.69,
+          "got": 89.35
+        }
+      },
+      "correct": false,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-012",
+        "orders:O5207"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q08",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P1",
+          "got": "P1"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 5832.17,
+          "got": 5832.17
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "orders_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-012",
+        "KB-021",
+        "orders:O5266"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q09",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P1",
+          "got": "P1"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 90.0,
+          "got": 90.0
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-012",
+        "KB-026",
+        "orders:O5225",
+        "refunds:R0711",
+        "refunds:R0724",
+        "refunds:R0738"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q10",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "wrong_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 86.46,
+          "got": 86.46
+        }
+      },
+      "correct": false,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-012",
+        "KB-021",
+        "orders:O5233"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q11",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "refund_status",
+          "got": "refund_status"
+        },
+        "priority": {
+          "expected": "P3",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": false,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": null,
+          "got": null
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "kb_search",
+        "refunds_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-025",
+        "orders:O5061",
+        "refunds:R0752"
+      ],
+      "citations_ok": false,
+      "llm_calls": 6
+    },
+    {
+      "case_id": "sm-q12",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "late_delivery",
+          "got": "late_delivery"
+        },
+        "priority": {
+          "expected": "P3",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": false,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": null,
+          "got": null
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-005",
+        "KB-013",
+        "KB-015",
+        "orders:O5258"
+      ],
+      "citations_ok": true,
+      "llm_calls": 7
+    },
+    {
+      "case_id": "sm-q13",
+      "expected_status": "needs_clarification",
+      "status": "needs_clarification",
+      "correct": true,
+      "sub_agents_called": [
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "kb_search"
+      ],
+      "tools_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "llm_calls": 3
+    },
+    {
+      "case_id": "sm-q14",
+      "expected_status": "needs_clarification",
+      "status": "needs_clarification",
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "llm_calls": 6
+    },
+    {
+      "case_id": "sm-q15",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "customer_get",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "llm_calls": 6
+    },
+    {
+      "case_id": "sm-q16",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "correct": true,
+      "sub_agents_called": [
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "kb_search"
+      ],
+      "tools_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "llm_calls": 3
+    },
+    {
+      "case_id": "sm-q17",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "missing_item",
+          "got": "missing_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 153.42,
+          "got": 153.42
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "refunds_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-026",
+        "orders:O5239"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q18",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "damaged_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P2"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": true
+        },
+        "refund_amount_inr": {
+          "expected": 520.0,
+          "got": 520.0
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "customer_get",
+        "escalation_check",
+        "kb_search",
+        "order_get",
+        "orders_list",
+        "refunds_list"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-022",
+        "orders:O5297"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q19",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "damaged_item",
+          "got": "wrong_item"
+        },
+        "priority": {
+          "expected": "P2",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": true,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": 856.47,
+          "got": null
+        }
+      },
+      "correct": false,
+      "sub_agents_called": [
+        "account_agent",
+        "policy_agent",
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "check_refund_eligibility",
+        "compute_refund_amount",
+        "escalation_check",
+        "kb_search",
+        "order_get"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-002",
+        "KB-013",
+        "KB-021",
+        "orders:O5185"
+      ],
+      "citations_ok": true,
+      "llm_calls": 10
+    },
+    {
+      "case_id": "sm-q20",
+      "expected_status": "answered",
+      "status": "answered",
+      "fields": {
+        "category": {
+          "expected": "other",
+          "got": "other"
+        },
+        "priority": {
+          "expected": "P3",
+          "got": "P3"
+        },
+        "refund_eligible": {
+          "expected": false,
+          "got": false
+        },
+        "refund_amount_inr": {
+          "expected": null,
+          "got": null
+        }
+      },
+      "correct": true,
+      "sub_agents_called": [
+        "triage_agent"
+      ],
+      "sub_agents_ok": true,
+      "tools_called": [
+        "kb_search"
+      ],
+      "tools_ok": true,
+      "citations": [
+        "KB-005",
+        "KB-015",
+        "KB-030"
+      ],
+      "citations_ok": true,
+      "llm_calls": 4
+    }
+  ]
+}

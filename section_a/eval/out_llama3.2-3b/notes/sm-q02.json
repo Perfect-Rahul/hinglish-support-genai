@@ -1,0 +1,405 @@
+{
+ "case_id": "sm-q02",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5096"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5096 received spoiled chicken item",
+    "kb_article_ids": [
+     "KB-012",
+     "KB-029",
+     "KB-026"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged item claim for Order O5096 due to spoiled chicken item. Please provide photo of item and confirm quantity."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1188",
+    "order_id": "O5096",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-502",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5096 received spoiled chicken item. Please provide photo of item and confirm quantity."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5096"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-MT-502",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": false,
+    "refund_amount_inr": 0.0,
+    "escalate": true,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": [
+     "claim is 61.75 h after delivery; window is 48 h"
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Find the category, priority hint and the help article for this message.",
+   "inputs": {
+    "message": "Order O5096 me chicken ki smell bahut kharab thi, khane layak hi nahi tha. Refund chahiye mujhe.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5096"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5096"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5096 received spoiled chicken item",
+    "kb_article_ids": [
+     "KB-012",
+     "KB-029",
+     "KB-026"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged item claim for Order O5096 due to spoiled chicken item. Please provide photo of item and confirm quantity."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "Order O5096 me chicken ki smell bahut kharab thi, khane layak hi nahi tha. Refund chahiye mujhe.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5096"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Order O5096 received spoiled chicken item",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5096"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5096 received spoiled chicken item",
+       "kb_article_ids": [
+        "KB-012",
+        "KB-029",
+        "KB-026"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged item claim for Order O5096 due to spoiled chicken item. Please provide photo of item and confirm quantity."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1188",
+    "order_id": "O5096",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-502",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5096 received spoiled chicken item. Please provide photo of item and confirm quantity."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Decide eligibility, refund amount and escalation for the claimed items.",
+   "inputs": {
+    "order_id": "O5096",
+    "customer_id": "C1188",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-MT-502",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-MT-502",
+      "name": "Chicken Curry Cut 500g",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-MT-501",
+      "name": "Farm Eggs (12)",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-614",
+      "name": "Tea Powder 500g",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Order O5096 me chicken ki smell bahut kharab thi, khane layak hi nahi tha. Refund chahiye mujhe.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5096"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5096 received spoiled chicken item",
+       "kb_article_ids": [
+        "KB-012",
+        "KB-029",
+        "KB-026"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged item claim for Order O5096 due to spoiled chicken item. Please provide photo of item and confirm quantity."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1188",
+       "order_id": "O5096",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-MT-502",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5096 received spoiled chicken item. Please provide photo of item and confirm quantity."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5096"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-MT-502",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": false,
+    "refund_amount_inr": 0.0,
+    "escalate": true,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": [
+     "claim is 61.75 h after delivery; window is 48 h"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "case_id": "sm-q07",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5207"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Both paneer packets in order O5207 were sour.",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged or spoiled items: how to report - If an item arrives broken, crushed, leaking, sour, rotten or smelling off, it is treated as a damaged item. 1. Ask the customer for the order ID and which item(s) are damaged, with quantity. 2. Photos help but are not mandatory for items under Rs 500."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "wrong_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1176",
+    "order_id": "O5207",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-103",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Both paneer packets in order O5207 were sour. The customer is a Saathi Gold member and expects an instant wallet refund."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5207"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-DY-103",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 89.35,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as 'wrong_item' and prioritize as 'high' due to refund expectation",
+   "inputs": {
+    "message": "Both paneer packets in order O5207 were sour. I'm a Saathi Gold member so I expect the instant wallet refund like last time.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5207"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5207"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Both paneer packets in order O5207 were sour.",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged or spoiled items: how to report - If an item arrives broken, crushed, leaking, sour, rotten or smelling off, it is treated as a damaged item. 1. Ask the customer for the order ID and which item(s) are damaged, with quantity. 2. Photos help but are not mandatory for items under Rs 500."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the customer details for order O5207 and check the Saathi Gold membership status",
+   "inputs": {
+    "message": "Both paneer packets in order O5207 were sour. I'm a Saathi Gold member so I expect the instant wallet refund like last time.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5207"
+     ]
+    },
+    "category": "wrong_item",
+    "triage": "Both paneer packets in order O5207 were sour.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5207"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Both paneer packets in order O5207 were sour.",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged or spoiled items: how to report - If an item arrives broken, crushed, leaking, sour, rotten or smelling off, it is treated as a damaged item. 1. Ask the customer for the order ID and which item(s) are damaged, with quantity. 2. Photos help but are not mandatory for items under Rs 500."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1176",
+    "order_id": "O5207",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-103",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Both paneer packets in order O5207 were sour. The customer is a Saathi Gold member and expects an instant wallet refund."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Apply refund rules for 'wrong_item' category within the 'as_of' time frame and calculate the refund amount",
+   "inputs": {
+    "order_id": "O5207",
+    "customer_id": "C1176",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-103",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-DY-103",
+      "name": "Fresh Paneer 200g",
+      "perishable": 1,
+      "qty": 2
+     },
+     {
+      "sku": "SM-VG-404",
+      "name": "Methi Bunch",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-608",
+      "name": "Groundnut Oil 5L",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Both paneer packets in order O5207 were sour. I'm a Saathi Gold member so I expect the instant wallet refund like last time.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5207"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Both paneer packets in order O5207 were sour.",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged or spoiled items: how to report - If an item arrives broken, crushed, leaking, sour, rotten or smelling off, it is treated as a damaged item. 1. Ask the customer for the order ID and which item(s) are damaged, with quantity. 2. Photos help but are not mandatory for items under Rs 500."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1176",
+       "order_id": "O5207",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-DY-103",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Both paneer packets in order O5207 were sour. The customer is a Saathi Gold member and expects an instant wallet refund."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5207"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-DY-103",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 89.35,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ]
+}

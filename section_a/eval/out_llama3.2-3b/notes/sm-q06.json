@@ -1,0 +1,401 @@
+{
+ "case_id": "sm-q06",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5150"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Basmati Rice 5kg",
+    "kb_article_ids": [
+     "KB-004",
+     "KB-016",
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "wrong_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1112",
+    "order_id": "O5150",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5150"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 633.67,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": []
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as wrong_item with high priority",
+   "inputs": {
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5150"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Basmati Rice 5kg",
+    "kb_article_ids": [
+     "KB-004",
+     "KB-016",
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the customer details for order O5150",
+   "inputs": {
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5150"
+     ]
+    },
+    "category": "wrong_item",
+    "triage": "Basmati Rice 5kg",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Basmati Rice 5kg",
+       "kb_article_ids": [
+        "KB-004",
+        "KB-016",
+        "KB-025"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1112",
+    "order_id": "O5150",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Apply refund rules for wrong_item received within the last 24 hours",
+   "inputs": {
+    "order_id": "O5150",
+    "customer_id": "C1112",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-ST-602",
+      "name": "Basmati Rice 5kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-603",
+      "name": "Chakki Atta 10kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-607",
+      "name": "Goda Masala 100g",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Basmati Rice 5kg",
+       "kb_article_ids": [
+        "KB-004",
+        "KB-016",
+        "KB-025"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1112",
+       "order_id": "O5150",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-ST-602",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Refund the ordered Basmati Rice 5kg, keep the wrong item."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5150"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-ST-602",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 633.67,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": []
+   }
+  }
+ ]
+}

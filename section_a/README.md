@@ -108,6 +108,44 @@ line under [eval/out/](eval/out/).
 20 cases is a small set, and we wrote the expected answers ourselves, so read 1.00 as "passes its
 own test set", not as a production accuracy figure.
 
+#### Second run: llama3.2 3B on a laptop CPU (Ollama)
+
+Same 20 cases and the same code, with `llama3.2:3b` served locally by Ollama on CPU. The output is
+in [eval/results_llama3.2-3b.json](eval/results_llama3.2-3b.json) and
+[eval/out_llama3.2-3b/](eval/out_llama3.2-3b/).
+
+| Metric | llama3.2 3B | gemini-3.1-flash-lite |
+|---|---|---|
+| Answer accuracy | 0.75 (15/20) | 1.00 (20/20) |
+| Correct abstained / needs_clarification | 1.00 (4/4) | 1.00 (4/4) |
+| Sub-agent accuracy | 1.00 | 1.00 |
+| Tool-choice accuracy | 0.90 | 1.00 |
+| Citation accuracy | 0.90 | 1.00 |
+| Citation precision | 0.66 | 0.86 |
+
+What went wrong in the 5 failed cases:
+
+* **Category:** q07, q10 and q19 were labelled `wrong_item` instead of `damaged_item`. q10 still
+  got the right amount.
+* **Which item, and how many:** q01 and q07 claimed one unit where the customer said "both" (in
+  q01 the model's own summary says "2 x 200g"). q03 added a floor cleaner the customer never
+  mentioned. q19 claimed only the dahi, which is out of its window, and missed the copper bottle.
+* The money itself never came from the model. Wherever an amount was given, it is a
+  `compute_refund_amount` result for the lines that were claimed, so the errors are in what was
+  claimed, not in the arithmetic.
+
+The policy guardrail fired in 11 of 20 cases: `compute_refund_amount` in 6, `escalation_check` in 10.
+In the run before it existed, the first three cases we looked at all ended with no amount.
+
+There were 6 tool errors, all from the model calling a tool without a required argument (for example
+`escalation_check` with no `claim_amount_inr`). Each case still finished.
+
+Averages: 8.25 LLM calls per case (10 at most, so nothing went over the cap), about 160 s per case on CPU.
+
+We did not add more rules aimed at these five cases. That would only fit the eval set, not make the
+system better. A 3B model is fine for trying the pipeline offline; use a larger model for real
+answers.
+
 ## How a case is handled
 
 1. **Plan** (LLM call 1). The orchestrator reads the message and returns a plan: which sub-agents, in
@@ -252,7 +290,8 @@ app/            run.py (CLI), config, llm client (budget), mcp_hub (stdio client
 servers/        helpdesk_kb.py, crm_db.py, refund_policy.py (MCP stdio servers), rules.py, common.py
 scripts/        generate_data.py, kb_articles.py
 data/           saathi_mart.db, docs/, cases.jsonl
-eval/           run_eval.py, results.json, out/ (results + traces of the last eval run)
+eval/           run_eval.py, results.json + out/ (Gemini run: results + traces),
+                results_llama3.2-3b.json + out_llama3.2-3b/ (local llama3.2 run)
 tests/          test_rules.py, test_servers.py, test_robustness.py, test_small_model_guardrails.py
 ```
 
@@ -260,6 +299,10 @@ tests/          test_rules.py, test_servers.py, test_robustness.py, test_small_m
 
 * Category and clarity come from the model, so a weak model mislabels more. The money doesn't
   change, since it always comes from the rules server.
+* With a small model, the claim (which lines, how many units) is the weak point; see the llama3.2
+  run above. The amount is always computed by the rules server, but only for the lines that were claimed.
+* The hub retries every failed tool call, including argument-validation errors (a required
+  argument missing). Those will fail again the same way, so they should go straight back to the model.
 * `kb_search` is BM25 with a small Hinglish lexicon, not embeddings. That's fine for 34 articles,
   but a larger KB would want a multilingual embedding model.
 * Late delivery never earns a refund, because the rules in the brief don't define one. The reply

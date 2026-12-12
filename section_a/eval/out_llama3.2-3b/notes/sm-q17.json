@@ -1,0 +1,543 @@
+{
+ "case_id": "sm-q17",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5239"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "missing_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+    "kb_article_ids": [
+     "KB-026"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein. Agar pura order hi nahi mila to poore order ka refund delivery fee ke saath hota hai. Perishable missing item ki complaint 48 ghante ke andar honi chah"
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "missing_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "null",
+    "order_id": "O5239",
+    "found": true,
+    "order_status": "pending",
+    "claimed_items": [
+     {
+      "sku": "toor dal",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1152",
+    "order_id": "O5239",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-604",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5239"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-ST-604",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 100.0,
+    "escalate": false,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": [
+     "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as 'missing_item' and prioritize it as 'high'",
+   "inputs": {
+    "message": "Order O5239 me toor dal ke 2 packet the bill me, lekin sirf 1 hi aaya. Ek packet missing hai, uska refund kar do.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5239"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5239"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "missing_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+    "kb_article_ids": [
+     "KB-026"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein. Agar pura order hi nahi mila to poore order ka refund delivery fee ke saath hota hai. Perishable missing item ki complaint 48 ghante ke andar honi chah"
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "Order O5239 me toor dal ke 2 packet the bill me, lekin sirf 1 hi aaya. Ek packet missing hai, uska refund kar do.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5239"
+     ]
+    },
+    "category": "missing_item",
+    "triage": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5239"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "missing_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+       "kb_article_ids": [
+        "KB-026"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein. Agar pura order hi nahi mila to poore order ka refund delivery fee ke saath hota hai. Perishable missing item ki complaint 48 ghante ke andar honi chah"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "null",
+    "order_id": "O5239",
+    "found": true,
+    "order_status": "pending",
+    "claimed_items": [
+     {
+      "sku": "toor dal",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Fetch order O5239 with its line items (order_get), then map the complaint to its lines.",
+   "inputs": {
+    "message": "Order O5239 me toor dal ke 2 packet the bill me, lekin sirf 1 hi aaya. Ek packet missing hai, uska refund kar do.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5239"
+     ]
+    },
+    "category": "missing_item",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5239"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "missing_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+       "kb_article_ids": [
+        "KB-026"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein. Agar pura order hi nahi mila to poore order ka refund delivery fee ke saath hota hai. Perishable missing item ki complaint 48 ghante ke andar honi chah"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "null",
+       "order_id": "O5239",
+       "found": true,
+       "order_status": "pending",
+       "claimed_items": [
+        {
+         "sku": "toor dal",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1152",
+    "order_id": "O5239",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-604",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Decide eligibility, refund amount and escalation for the claimed items.",
+   "inputs": {
+    "order_id": "O5239",
+    "customer_id": "C1152",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-604",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-ST-601",
+      "name": "Indrayani Rice 5kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-604",
+      "name": "Toor Dal 1kg",
+      "perishable": 0,
+      "qty": 2
+     },
+     {
+      "sku": "SM-ST-610",
+      "name": "Kolhapuri Jaggery 1kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-405",
+      "name": "Coriander Bunch",
+      "perishable": 1,
+      "qty": 1
+     }
+    ],
+    "message": "Order O5239 me toor dal ke 2 packet the bill me, lekin sirf 1 hi aaya. Ek packet missing hai, uska refund kar do.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5239"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "missing_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested.",
+       "kb_article_ids": [
+        "KB-026"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein. Agar pura order hi nahi mila to poore order ka refund delivery fee ke saath hota hai. Perishable missing item ki complaint 48 ghante ke andar honi chah"
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "missing_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "null",
+       "order_id": "O5239",
+       "found": true,
+       "order_status": "pending",
+       "claimed_items": [
+        {
+         "sku": "toor dal",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1152",
+       "order_id": "O5239",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-ST-604",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Order O5239: 2 packets of toor dal ordered, but only 1 packet received. One packet is missing and a refund is requested."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5239"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-ST-604",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 100.0,
+    "escalate": false,
+    "refund_method": "instant_wallet|original_payment_5_7_working_days",
+    "reasons": [
+     "Missing item claim: Bill me item tha par bag me nahi mila to missing item claim banta hai. Kaunsa item aur kitne units missing hain, confirm karein."
+    ]
+   }
+  }
+ ]
+}

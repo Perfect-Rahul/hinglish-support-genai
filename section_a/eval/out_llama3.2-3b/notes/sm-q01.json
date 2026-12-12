@@ -1,0 +1,395 @@
+{
+ "case_id": "sm-q01",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5172"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Damaged strawberries in order O5172",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-021"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refund the pouch, minus coupon share. Check the refund window for perishables."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1123",
+    "order_id": "O5172",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Damaged strawberries in order O5172, refund possible for 2 x 200g strawberries"
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5172"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 99.42,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item with high priority",
+   "inputs": {
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5172"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Damaged strawberries in order O5172",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-021"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refund the pouch, minus coupon share. Check the refund window for perishables."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Look up the order/customer/refund and map the complaint to order lines.",
+   "inputs": {
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5172"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Damaged strawberries in order O5172",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Damaged strawberries in order O5172",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-021"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refund the pouch, minus coupon share. Check the refund window for perishables."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1123",
+    "order_id": "O5172",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Damaged strawberries in order O5172, refund possible for 2 x 200g strawberries"
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Decide eligibility, refund amount and escalation for the claimed items.",
+   "inputs": {
+    "order_id": "O5172",
+    "customer_id": "C1123",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-FR-305",
+      "name": "Mahabaleshwar Strawberries 200g",
+      "perishable": 1,
+      "qty": 2
+     },
+     {
+      "sku": "SM-DY-104",
+      "name": "Malai Dahi 400g",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-604",
+      "name": "Toor Dal 1kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-611",
+      "name": "Thick Poha 1kg",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Damaged strawberries in order O5172",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-021"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refund the pouch, minus coupon share. Check the refund window for perishables."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1123",
+       "order_id": "O5172",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-FR-305",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Damaged strawberries in order O5172, refund possible for 2 x 200g strawberries"
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5172"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-FR-305",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 99.42,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": []
+   }
+  }
+ ]
+}
