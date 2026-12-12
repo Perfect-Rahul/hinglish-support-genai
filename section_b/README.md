@@ -207,28 +207,77 @@ Metric definitions (`evaluate.py`):
 
 ## Results
 
-TBD after Colab run: these cells are filled from the last cells of `finetune_colab.ipynb`
-(`results_table.py`). No numbers have been made up.
+Measured on the 210-row test set, on a Colab T4, 12 Dec 2026. The fine-tuned row uses the adapter
+downloaded fresh from the Hub (separate cache, nothing local reused). Its predictions are
+byte-identical to those of the local adapter. All raw files (predictions, raw generations, reports,
+loss history) are in [results/](results/).
 
 | Model | Valid JSON (strict) | Parseable JSON | Field micro-F1 | Exact match |
 |---|---|---|---|---|
-| Qwen3-1.7B base (no fine-tuning) | TBD after Colab run | TBD | TBD | TBD |
-| Qwen3-1.7B + LoRA (from HF Hub) | TBD after Colab run | TBD | TBD | TBD |
+| Qwen3-1.7B base (no fine-tuning) | 0.995 | 1.000 | 0.860 | 0.433 |
+| Qwen3-1.7B + LoRA (from HF Hub) | **1.000** | 1.000 | **0.986** | **0.929** |
 
-Per-field accuracy: TBD after Colab run.
+Per-field accuracy:
 
-Loss curve: `outputs/qwen3-1.7b-lora/loss_curve.png`. Copy it here after the run, and it is also
-uploaded to the Hub repo. Hub repo: TBD (`HF_REPO_ID`).
+| Model | intent | sentiment | order_id | product_name | city | amount_inr |
+|---|---|---|---|---|---|---|
+| base | 0.800 | 0.724 | 0.962 | 0.814 | 0.952 | 0.962 |
+| + LoRA | 0.971 | 0.976 | 1.000 | 0.981 | 1.000 | 1.000 |
+
+* Training: 2 epochs, 204 optimizer steps, 17.4M trainable parameters (1.0% of 1.74B), 28.6 min
+  in fp16 on a T4, seed 6173 ([results/train_summary.json](results/train_summary.json)).
+* The base model already gets the JSON format right. What it lacks is our label definitions.
+  * **Sentiment:** it calls 31 matter-of-fact requests `negative`, and labels 18 positive rows
+    `neutral` or `negative`.
+  * **Intent:** it falls back to `other` for 21 damaged, wrong or late items.
+  * Those two fields gain the most: +0.17 for intent and +0.25 for sentiment.
+
+![LoRA loss curve](results/loss_curve.png)
+
+Training loss falls from 0.52 to under 0.03 within 20 steps. Validation loss goes from 0.012
+(step 40) to 0.0049 (step 120), then stays flat (0.0049 at step 204). It never rises, so there is
+no sign of overfitting the train split. But the second epoch added little, and one epoch would
+probably have been enough.
+
+A validation loss this low also says the data is regular. The test rows come from the same
+generator, with different seeds and phrase combinations and no near-duplicates across splits.
+So 0.986 F1 measures in-distribution synthetic text. Real customer messages would score lower;
+the next step would be a small set of real, labelled messages.
+
+Hub repo: <https://huggingface.co/PerfectRahul/qwen3-1.7b-hinglish-complaints-lora>. It holds the
+adapter, tokenizer, model card, loss curve and both eval reports.
 
 ## Five examples the fine-tuned model got wrong
 
-TBD after Colab run: filled from
-`python evaluate.py --gold data/test.jsonl --pred outputs/hub/preds.jsonl --dump-errors 5 --errors-seed 6173`
-(the seed picks errors at random rather than the first five). Each entry will give the input, the
-wrong fields (gold vs predicted) and a short reason. Expected suspects, to be confirmed: sentiment
-on positive rows that also describe a problem, `product_name` copied with different casing or
-truncated, the received product returned instead of the ordered one in `wrong_item`, a ticket/UTR
-number taken as `order_id`, and a fee picked instead of the order amount.
+15 of 210 test rows are wrong, each in exactly one field:
+* intent: 6
+* sentiment: 5, all `negative` predicted as `neutral`
+* product_name: 4
+
+`order_id`, `city` and `amount_inr` have no errors: no ticket number was taken as an order ID, and
+no fee as the amount. The five below were picked at random
+(`evaluate.py --dump-errors 5 --errors-seed 6173` on [results/finetuned_from_hub.preds.jsonl](results/finetuned_from_hub.preds.jsonl)),
+not the first five.
+
+1. **hgx-te-00120, intent:** gold `other`, predicted `payment_issue`. The message says "the coupon
+   code is not applying at checkout ... paid rs 1,499 for it". Coupon problems are `other` by our
+   definition, but the amount paid pulls toward payment. It's a boundary case of our own label set.
+2. **hgx-te-00028, product_name:** gold `2 masala dosa`, predicted `masala dosa`. The label is the
+   phrase as written, quantity included, and the model dropped the "2". The same happens in
+   hgx-te-00093. Harmless for an agent reading it, but counted as wrong.
+3. **hgx-te-00098, sentiment:** gold `negative`, predicted `neutral`. "Charged TWICE. Fix this
+   immediately." opens a 13-sentence message whose rest is calm detail (gate, landmark, slot,
+   phone number). The model went with the tone of the bulk. All 5 sentiment errors go in this
+   direction: anger in a short part of a long, matter-of-fact message.
+4. **hgx-te-00086, intent:** gold `wrong_item`, predicted `missing_item`. "Jo mangaya tha wo nahi
+   aaya, kuch aur hi bhej diya": the first half ("what I ordered didn't come") reads as missing.
+   The second half ("they sent something else instead") is what makes it a wrong item.
+5. **hgx-te-00062, intent:** gold `late_delivery`, predicted `damaged_item`. "time pe aaya hi nahi,
+   pura plan kharab ho gaya": in the damaged-item rows, *kharab* usually means spoilt goods. Here it
+   means the plan was ruined, and the model keyed on the word.
+
+The other two product_name errors are a made-up `gift` where the gold label is null, and
+"pooja thali set" copied as "poona thali set".
 
 ## predict.py
 

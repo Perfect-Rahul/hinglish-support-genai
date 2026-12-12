@@ -1,0 +1,32 @@
+{
+  "base_model": "Qwen/Qwen3-1.7B",
+  "seed": 6173,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "max_len": 640,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "trainable_params": 17432576,
+  "total_params": 1738007552,
+  "train_rows": 1620,
+  "val_rows": 210,
+  "optimizer_steps": 204,
+  "final_eval_loss": 0.0048645054921507835,
+  "wall_time_sec": 1718.3,
+  "fp16": true,
+  "device": "Tesla T4"
+}

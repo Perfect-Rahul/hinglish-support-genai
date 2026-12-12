@@ -1,0 +1,77 @@
+{
+  "n": 210,
+  "missing_predictions": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 0.8,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8000000000000002,
+      "tp": 168,
+      "fp": 42,
+      "fn": 42,
+      "correct": 168
+    },
+    "sentiment": {
+      "accuracy": 0.7238095238095238,
+      "precision": 0.7238095238095238,
+      "recall": 0.7238095238095238,
+      "f1": 0.7238095238095238,
+      "tp": 152,
+      "fp": 58,
+      "fn": 58,
+      "correct": 152
+    },
+    "order_id": {
+      "accuracy": 0.9619047619047619,
+      "precision": 1.0,
+      "recall": 0.9523809523809523,
+      "f1": 0.975609756097561,
+      "tp": 160,
+      "fp": 0,
+      "fn": 8,
+      "correct": 202
+    },
+    "product_name": {
+      "accuracy": 0.8142857142857143,
+      "precision": 0.8657718120805369,
+      "recall": 0.7771084337349398,
+      "f1": 0.819047619047619,
+      "tp": 129,
+      "fp": 20,
+      "fn": 37,
+      "correct": 171
+    },
+    "city": {
+      "accuracy": 0.9523809523809523,
+      "precision": 0.9459459459459459,
+      "recall": 0.9523809523809523,
+      "f1": 0.9491525423728814,
+      "tp": 140,
+      "fp": 8,
+      "fn": 7,
+      "correct": 200
+    },
+    "amount_inr": {
+      "accuracy": 0.9619047619047619,
+      "precision": 0.9659863945578231,
+      "recall": 0.9726027397260274,
+      "f1": 0.9692832764505118,
+      "tp": 142,
+      "fp": 5,
+      "fn": 4,
+      "correct": 202
+    }
+  },
+  "field_micro_precision": 0.8701171875,
+  "field_micro_recall": 0.8510028653295129,
+  "field_micro_f1": 0.8604538870111058,
+  "exact_match": 0.43333333333333335,
+  "tp": 891,
+  "fp": 133,
+  "fn": 156,
+  "valid_json_strict": 0.9952380952380953,
+  "parseable_json": 1.0,
+  "gold": "data/test.jsonl",
+  "pred": "outputs/base/preds.jsonl"
+}

@@ -9,6 +9,15 @@ Rahul Panwar. All companies and data here are made up.
 
 Section C (system design for Brahmaputra Logistics) is submitted separately as a Word file.
 
+Results at a glance:
+
+* **Section A:** on the 20 eval cases with `gemini-3.1-flash-lite`, answer accuracy is 1.00, and
+  correct abstain/clarify, sub-agent, tool-choice and citation accuracy are all 1.00 too
+  (`llama3.2:3b` locally: answer accuracy 0.75). See [section_a/README.md](section_a/README.md#results).
+* **Section B:** on the 210 test rows, field micro-F1 goes from 0.860 to 0.986 and exact match
+  from 0.433 to 0.929 after LoRA fine-tuning. The adapter is at
+  <https://huggingface.co/PerfectRahul/qwen3-1.7b-hinglish-complaints-lora>.
+
 Quick start:
 
 ```bash
@@ -20,7 +29,7 @@ make test
 
 # Section B
 cd section_b && pip install -r requirements.txt
-python predict.py --model-dir <hf-repo-or-folder> --input data/test.jsonl --output preds.jsonl
+python predict.py --model-dir PerfectRahul/qwen3-1.7b-hinglish-complaints-lora --input data/test.jsonl --output preds.jsonl
 python evaluate.py --gold data/test.jsonl --pred preds.jsonl
 pytest -q tests/
 ```
