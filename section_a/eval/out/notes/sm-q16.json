@@ -1,0 +1,96 @@
+{
+ "case_id": "sm-q16",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {}
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "other",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer is inquiring about the possibility of receiving a GST invoice in their company's name for input tax credit purposes.",
+    "kb_article_ids": [],
+    "answerable_from_kb": false,
+    "kb_answer_summary": "No specific article found regarding GST invoice issuance for corporate customers. The query requires manual support intervention."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "other"
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Identify the query as a business/GST-related request and retrieve the relevant policy article.",
+   "inputs": {
+    "message": "Do you issue a GST invoice in my company's name? I have a GSTIN and want to claim input credit on our monthly office pantry orders.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {},
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {}
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "other",
+    "priority_hint": "P3",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer is inquiring about the possibility of receiving a GST invoice in their company's name for input tax credit purposes.",
+    "kb_article_ids": [],
+    "answerable_from_kb": false,
+    "kb_answer_summary": "No specific article found regarding GST invoice issuance for corporate customers. The query requires manual support intervention."
+   }
+  }
+ ]
+}

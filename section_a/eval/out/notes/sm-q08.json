@@ -1,0 +1,427 @@
+{
+ "case_id": "sm-q08",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5266"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a torn 25kg rice bag and a leaking 15L oil tin in order O5266, resulting in damage to other items.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable goods (like rice and oil). The agent should verify the order ID and specific items/quantities damaged."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1219",
+    "order_id": "O5266",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-BL-901",
+      "qty": 1
+     },
+     {
+      "sku": "SM-BL-902",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that the 25kg Basmati Rice bag (SM-BL-901) and the 15L Groundnut Oil tin (SM-BL-902) from order O5266 arrived damaged, causing damage to other items in the order."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5266"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-BL-901",
+      "qty": 1
+     },
+     {
+      "sku": "SM-BL-902",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 5832.17,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The claimed items (Basmati Rice 25kg Bag and Groundnut Oil 15L Tin) are within the 168-hour refund window.",
+     "The claim amount is below the escalation threshold and the customer has no recent refunds."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item and retrieve the relevant refund policy article.",
+   "inputs": {
+    "message": "Order O5266 - the 25kg rice bag and the 15L oil tin both arrived torn and leaking, everything in the box is soaked in oil. I need a refund for both.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5266"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5266"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a torn 25kg rice bag and a leaking 15L oil tin in order O5266, resulting in damage to other items.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable goods (like rice and oil). The agent should verify the order ID and specific items/quantities damaged."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5266 details and confirm the items (rice bag and oil tin) were part of the delivery.",
+   "inputs": {
+    "message": "Order O5266 - the 25kg rice bag and the 15L oil tin both arrived torn and leaking, everything in the box is soaked in oil. I need a refund for both.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5266"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported a torn 25kg rice bag and a leaking 15L oil tin in order O5266, resulting in damage to other items.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5266"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a torn 25kg rice bag and a leaking 15L oil tin in order O5266, resulting in damage to other items.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable goods (like rice and oil). The agent should verify the order ID and specific items/quantities damaged."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1219",
+    "order_id": "O5266",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-BL-901",
+      "qty": 1
+     },
+     {
+      "sku": "SM-BL-902",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that the 25kg Basmati Rice bag (SM-BL-901) and the 15L Groundnut Oil tin (SM-BL-902) from order O5266 arrived damaged, causing damage to other items in the order."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Calculate the refund amount for the damaged items based on the reported condition and policy.",
+   "inputs": {
+    "order_id": "O5266",
+    "customer_id": "C1219",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-BL-901",
+      "qty": 1
+     },
+     {
+      "sku": "SM-BL-902",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-BL-901",
+      "name": "Basmati Rice 25kg Bag",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-BL-902",
+      "name": "Groundnut Oil 15L Tin",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-DF-751",
+      "name": "Cashews W240 1kg",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Order O5266 - the 25kg rice bag and the 15L oil tin both arrived torn and leaking, everything in the box is soaked in oil. I need a refund for both.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5266"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a torn 25kg rice bag and a leaking 15L oil tin in order O5266, resulting in damage to other items.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable goods (like rice and oil). The agent should verify the order ID and specific items/quantities damaged."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1219",
+       "order_id": "O5266",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-BL-901",
+         "qty": 1
+        },
+        {
+         "sku": "SM-BL-902",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported that the 25kg Basmati Rice bag (SM-BL-901) and the 15L Groundnut Oil tin (SM-BL-902) from order O5266 arrived damaged, causing damage to other items in the order."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5266"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-BL-901",
+         "qty": 1
+        },
+        {
+         "sku": "SM-BL-902",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 5832.17,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The claimed items (Basmati Rice 25kg Bag and Groundnut Oil 15L Tin) are within the 168-hour refund window.",
+     "The claim amount is below the escalation threshold and the customer has no recent refunds."
+    ]
+   }
+  }
+ ]
+}

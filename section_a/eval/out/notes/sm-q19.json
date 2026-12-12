@@ -1,0 +1,427 @@
+{
+ "case_id": "sm-q19",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5185"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a leaking dahi cup and a dented copper bottle in order O5185 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refunds for damaged items are processed if reported within 48 hours for perishables (like dahi) and 7 days for other items. Photos are recommended but not mandatory for items under Rs 500."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1183",
+    "order_id": "O5185",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-104",
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-805",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported a leaking Malai Dahi 400g (SM-DY-104) and a dented Copper Bottle 1L (SM-HK-805) from order O5185 and requested a refund for both."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5185"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-DY-104",
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-805",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 856.47,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The Copper Bottle (SM-HK-805) is eligible for a refund as it was reported within the 7-day window.",
+     "The Malai Dahi (SM-DY-104) is ineligible for a refund as the claim was made 73 hours after delivery, exceeding the 48-hour window for perishable items."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the complaint as damaged_item and identify relevant refund policy.",
+   "inputs": {
+    "message": "In order O5185 the dahi cup was leaking and the copper bottle has a big dent on the side. Want refund for both please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5185"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5185"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a leaking dahi cup and a dented copper bottle in order O5185 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Refunds for damaged items are processed if reported within 48 hours for perishables (like dahi) and 7 days for other items. Photos are recommended but not mandatory for items under Rs 500."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5185 details and confirm the items (dahi cup, copper bottle) were delivered.",
+   "inputs": {
+    "message": "In order O5185 the dahi cup was leaking and the copper bottle has a big dent on the side. Want refund for both please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5185"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported a leaking dahi cup and a dented copper bottle in order O5185 and requested a refund.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5185"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a leaking dahi cup and a dented copper bottle in order O5185 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refunds for damaged items are processed if reported within 48 hours for perishables (like dahi) and 7 days for other items. Photos are recommended but not mandatory for items under Rs 500."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1183",
+    "order_id": "O5185",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-104",
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-805",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported a leaking Malai Dahi 400g (SM-DY-104) and a dented Copper Bottle 1L (SM-HK-805) from order O5185 and requested a refund for both."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Evaluate refund eligibility for damaged items based on the reported condition and order timestamp.",
+   "inputs": {
+    "order_id": "O5185",
+    "customer_id": "C1183",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-DY-104",
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-805",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-DY-104",
+      "name": "Malai Dahi 400g",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-805",
+      "name": "Copper Bottle 1L",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-PC-853",
+      "name": "Toothpaste 150g",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "In order O5185 the dahi cup was leaking and the copper bottle has a big dent on the side. Want refund for both please.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5185"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a leaking dahi cup and a dented copper bottle in order O5185 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Refunds for damaged items are processed if reported within 48 hours for perishables (like dahi) and 7 days for other items. Photos are recommended but not mandatory for items under Rs 500."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1183",
+       "order_id": "O5185",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-DY-104",
+         "qty": 1
+        },
+        {
+         "sku": "SM-HK-805",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported a leaking Malai Dahi 400g (SM-DY-104) and a dented Copper Bottle 1L (SM-HK-805) from order O5185 and requested a refund for both."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5185"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-DY-104",
+         "qty": 1
+        },
+        {
+         "sku": "SM-HK-805",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 856.47,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The Copper Bottle (SM-HK-805) is eligible for a refund as it was reported within the 7-day window.",
+     "The Malai Dahi (SM-DY-104) is ineligible for a refund as the claim was made 73 hours after delivery, exceeding the 48-hour window for perishable items."
+    ]
+   }
+  }
+ ]
+}

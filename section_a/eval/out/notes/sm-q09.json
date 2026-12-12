@@ -1,0 +1,427 @@
+{
+ "case_id": "sm-q09",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5225"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "hinglish",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported rotten tomatoes and yellow/wet spinach in order O5225 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Perishable items like vegetables can be refunded if the complaint is raised within 48 hours of delivery. The customer should provide the order ID and specific item details."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1140",
+    "order_id": "O5225",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-VG-403",
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-410",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported rotten tomatoes (SM-VG-403, qty 1) and yellow/wet spinach (SM-VG-410, qty 2) from order O5225 and requested a refund."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5225"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-VG-403",
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-410",
+      "qty": 2
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 90.0,
+    "escalate": true,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "Items are within the 48-hour refund window.",
+     "Customer has exceeded the threshold for recent refunds (3 previous refunds in the last 30 days)."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the complaint as damaged_item and identify the relevant refund policy.",
+   "inputs": {
+    "message": "Order O5225 ke tamatar sab gal gaye the aur palak bhi peeli aur geeli thi. Dono ka refund chahiye.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5225"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5225"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "hinglish",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported rotten tomatoes and yellow/wet spinach in order O5225 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Perishable items like vegetables can be refunded if the complaint is raised within 48 hours of delivery. The customer should provide the order ID and specific item details."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5225 details and confirm the purchase of tomatoes and spinach.",
+   "inputs": {
+    "message": "Order O5225 ke tamatar sab gal gaye the aur palak bhi peeli aur geeli thi. Dono ka refund chahiye.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5225"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported rotten tomatoes and yellow/wet spinach in order O5225 and requested a refund.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5225"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "hinglish",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported rotten tomatoes and yellow/wet spinach in order O5225 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Perishable items like vegetables can be refunded if the complaint is raised within 48 hours of delivery. The customer should provide the order ID and specific item details."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1140",
+    "order_id": "O5225",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-VG-403",
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-410",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported rotten tomatoes (SM-VG-403, qty 1) and yellow/wet spinach (SM-VG-410, qty 2) from order O5225 and requested a refund."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Evaluate refund eligibility for the damaged items based on the reported condition and time window.",
+   "inputs": {
+    "order_id": "O5225",
+    "customer_id": "C1140",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-VG-403",
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-410",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-VG-410",
+      "name": "Palak Bunch",
+      "perishable": 1,
+      "qty": 2
+     },
+     {
+      "sku": "SM-VG-403",
+      "name": "Tomato 1kg",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-613",
+      "name": "Sugar 5kg",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Order O5225 ke tamatar sab gal gaye the aur palak bhi peeli aur geeli thi. Dono ka refund chahiye.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5225"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "hinglish",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported rotten tomatoes and yellow/wet spinach in order O5225 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Perishable items like vegetables can be refunded if the complaint is raised within 48 hours of delivery. The customer should provide the order ID and specific item details."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1140",
+       "order_id": "O5225",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-VG-403",
+         "qty": 1
+        },
+        {
+         "sku": "SM-VG-410",
+         "qty": 2
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported rotten tomatoes (SM-VG-403, qty 1) and yellow/wet spinach (SM-VG-410, qty 2) from order O5225 and requested a refund."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5225"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-VG-403",
+         "qty": 1
+        },
+        {
+         "sku": "SM-VG-410",
+         "qty": 2
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 90.0,
+    "escalate": true,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "Items are within the 48-hour refund window.",
+     "Customer has exceeded the threshold for recent refunds (3 previous refunds in the last 30 days)."
+    ]
+   }
+  }
+ ]
+}

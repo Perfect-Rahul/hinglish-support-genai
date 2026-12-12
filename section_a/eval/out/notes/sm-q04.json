@@ -1,0 +1,395 @@
+{
+ "case_id": "sm-q04",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5034"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported peeling non-stick coating on a tawa from order O5034 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable items. The customer should provide the order ID (already provided) and confirm the item details."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1131",
+    "order_id": "O5034",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-806",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that the non-stick coating on the 'Non-stick Tawa 28cm' (SKU: SM-HK-806) from order O5034 is peeling off and requested a refund."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5034"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-HK-806",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": false,
+    "refund_amount_inr": 0.0,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": [
+     "The claim for the Non-stick Tawa 28cm (SM-HK-806) is outside the 7-day (168-hour) refund window. The item was delivered on 2026-11-22 and the claim was made on 2026-12-01, which is approximately 216.83 hours later."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item and retrieve the relevant quality policy.",
+   "inputs": {
+    "message": "The non-stick coating on the tawa from order O5034 started peeling off on the very first use. I want my money back.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5034"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5034"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported peeling non-stick coating on a tawa from order O5034 and requested a refund.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable items. The customer should provide the order ID (already provided) and confirm the item details."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5034 details and confirm the purchase of the tawa.",
+   "inputs": {
+    "message": "The non-stick coating on the tawa from order O5034 started peeling off on the very first use. I want my money back.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5034"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported peeling non-stick coating on a tawa from order O5034 and requested a refund.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5034"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported peeling non-stick coating on a tawa from order O5034 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable items. The customer should provide the order ID (already provided) and confirm the item details."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1131",
+    "order_id": "O5034",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-806",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that the non-stick coating on the 'Non-stick Tawa 28cm' (SKU: SM-HK-806) from order O5034 is peeling off and requested a refund."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Evaluate the refund eligibility based on the first-use damage report.",
+   "inputs": {
+    "order_id": "O5034",
+    "customer_id": "C1131",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-806",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-HK-806",
+      "name": "Non-stick Tawa 28cm",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-801",
+      "name": "Dishwash Gel 750ml",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "The non-stick coating on the tawa from order O5034 started peeling off on the very first use. I want my money back.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5034"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported peeling non-stick coating on a tawa from order O5034 and requested a refund.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported for a refund within 7 days for non-perishable items. The customer should provide the order ID (already provided) and confirm the item details."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1131",
+       "order_id": "O5034",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-HK-806",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported that the non-stick coating on the 'Non-stick Tawa 28cm' (SKU: SM-HK-806) from order O5034 is peeling off and requested a refund."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5034"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-HK-806",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": false,
+    "refund_amount_inr": 0.0,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": [
+     "The claim for the Non-stick Tawa 28cm (SM-HK-806) is outside the 7-day (168-hour) refund window. The item was delivered on 2026-11-22 and the claim was made on 2026-12-01, which is approximately 216.83 hours later."
+    ]
+   }
+  }
+ ]
+}

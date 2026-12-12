@@ -80,7 +80,31 @@ How each metric is computed is in the docstring of [eval/run_eval.py](eval/run_e
 
 ### Results
 
-RESULTS_PLACEHOLDER
+Full run on the 20 cases in [data/cases.jsonl](data/cases.jsonl), 12 Dec 2026, model
+`gemini-3.1-flash-lite` through Gemini's OpenAI-compatible endpoint (`LLM_REASONING_EFFORT=none`).
+The output is committed: [eval/results.json](eval/results.json), and every trace, note file and result
+line under [eval/out/](eval/out/).
+
+| Metric | Score |
+|---|---|
+| Answer accuracy (status + category + priority + eligibility + amount all right) | **1.00** (20/20) |
+| Correct abstained / needs_clarification | **1.00** (4/4) |
+| Sub-agent accuracy (the expected agents were called) | **1.00** |
+| Tool-choice accuracy (each expected tool, or one of its allowed alternatives, was called) | **1.00** |
+| Citation accuracy (every expected citation present) | **1.00** |
+| Citation precision (share of given citations that were expected) | 0.86 |
+
+* Per field on the 16 answered cases: category, priority, refund_eligible and refund_amount_inr are all 1.00.
+* LLM calls per case: 7.55 on average, 10 at most (q09, q17, q19), so no case hit the cap early.
+* 87 MCP calls, 0 tool errors, 0 retries.
+* About 30 s per case. Most of that is the 4 s gap between calls (`LLM_MIN_INTERVAL_S=4`), which
+  keeps the free tier under its rate limit.
+* Precision is below 1 because triage sometimes cites a second, related article (for example KB-001
+  refund windows next to KB-002 damaged items) or the Hinglish twin of the same article (KB-012).
+  We kept that rather than cut citations to one.
+
+20 cases is a small set, and we wrote the expected answers ourselves, so read 1.00 as "passes its
+own test set", not as a production accuracy figure.
 
 ## How a case is handled
 

@@ -1,0 +1,407 @@
+{
+ "case_id": "sm-q01",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5172"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported two boxes of strawberries from order O5172 arrived squashed and leaking.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Perishable items like strawberries are eligible for a refund if the claim is raised within 48 hours of delivery. The customer should provide the order ID and details of the damaged items; photos are recommended for verification."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1123",
+    "order_id": "O5172",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that both boxes of Mahabaleshwar Strawberries (SKU: SM-FR-305) from order O5172 arrived squashed and leaking."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5172"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 2
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 198.85,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The strawberries were reported damaged within the 48-hour window for perishable items."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item and retrieve the relevant refund policy for perishable goods.",
+   "inputs": {
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5172"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported two boxes of strawberries from order O5172 arrived squashed and leaking.",
+    "kb_article_ids": [
+     "KB-001",
+     "KB-002"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Perishable items like strawberries are eligible for a refund if the claim is raised within 48 hours of delivery. The customer should provide the order ID and details of the damaged items; photos are recommended for verification."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5172 details and confirm the purchase of strawberries.",
+   "inputs": {
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5172"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported two boxes of strawberries from order O5172 arrived squashed and leaking.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported two boxes of strawberries from order O5172 arrived squashed and leaking.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Perishable items like strawberries are eligible for a refund if the claim is raised within 48 hours of delivery. The customer should provide the order ID and details of the damaged items; photos are recommended for verification."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1123",
+    "order_id": "O5172",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported that both boxes of Mahabaleshwar Strawberries (SKU: SM-FR-305) from order O5172 arrived squashed and leaking."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Evaluate if the refund request for damaged strawberries meets the policy criteria based on the delivery time.",
+   "inputs": {
+    "order_id": "O5172",
+    "customer_id": "C1123",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-FR-305",
+      "qty": 2
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-FR-305",
+      "name": "Mahabaleshwar Strawberries 200g",
+      "perishable": 1,
+      "qty": 2
+     },
+     {
+      "sku": "SM-DY-104",
+      "name": "Malai Dahi 400g",
+      "perishable": 1,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-604",
+      "name": "Toor Dal 1kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-611",
+      "name": "Thick Poha 1kg",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "Hi, order O5172 came last night and both boxes of strawberries were squashed and leaking juice all over the bag. Can I get a refund for them?",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5172"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported two boxes of strawberries from order O5172 arrived squashed and leaking.",
+       "kb_article_ids": [
+        "KB-001",
+        "KB-002"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Perishable items like strawberries are eligible for a refund if the claim is raised within 48 hours of delivery. The customer should provide the order ID and details of the damaged items; photos are recommended for verification."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1123",
+       "order_id": "O5172",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-FR-305",
+         "qty": 2
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported that both boxes of Mahabaleshwar Strawberries (SKU: SM-FR-305) from order O5172 arrived squashed and leaking."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5172"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-FR-305",
+         "qty": 2
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 198.85,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The strawberries were reported damaged within the 48-hour window for perishable items."
+    ]
+   }
+  }
+ ]
+}

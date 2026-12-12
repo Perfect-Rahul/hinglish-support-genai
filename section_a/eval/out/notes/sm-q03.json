@@ -1,0 +1,405 @@
+{
+ "case_id": "sm-q03",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5243"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "hinglish",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a broken pressure cooker lid and faulty whistle for order O5243 and requested a refund.",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported within 7 days for non-perishable goods. The customer should provide the order ID and item details; photos are recommended for faster processing."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "damaged_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1205",
+    "order_id": "O5243",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-807",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported a broken pressure cooker lid and faulty whistle for the Pressure Cooker 5L (SKU: SM-HK-807) in order O5243 and requested a refund."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5243"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-HK-807",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 2311.58,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The item is within the 168-hour refund window for non-perishable goods.",
+     "The claim amount does not exceed the threshold for escalation.",
+     "The customer has no recent refund history requiring escalation."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Categorize the issue as damaged_item and retrieve the relevant refund policy for damaged goods.",
+   "inputs": {
+    "message": "Bhaiya mera pressure cooker (order O5243) ka lid toota hua aaya hai, seeti bhi fit nahi ho rahi. Paise wapas kar do please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5243"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5243"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "damaged_item",
+    "priority_hint": "P2",
+    "language": "hinglish",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer reported a broken pressure cooker lid and faulty whistle for order O5243 and requested a refund.",
+    "kb_article_ids": [
+     "KB-002",
+     "KB-012"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "Damaged items can be reported within 7 days for non-perishable goods. The customer should provide the order ID and item details; photos are recommended for faster processing."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5243 details and confirm the purchase of the pressure cooker.",
+   "inputs": {
+    "message": "Bhaiya mera pressure cooker (order O5243) ka lid toota hua aaya hai, seeti bhi fit nahi ho rahi. Paise wapas kar do please.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5243"
+     ]
+    },
+    "category": "damaged_item",
+    "triage": "Customer reported a broken pressure cooker lid and faulty whistle for order O5243 and requested a refund.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5243"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "hinglish",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a broken pressure cooker lid and faulty whistle for order O5243 and requested a refund.",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported within 7 days for non-perishable goods. The customer should provide the order ID and item details; photos are recommended for faster processing."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1205",
+    "order_id": "O5243",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-807",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer reported a broken pressure cooker lid and faulty whistle for the Pressure Cooker 5L (SKU: SM-HK-807) in order O5243 and requested a refund."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Evaluate the refund eligibility for the damaged pressure cooker based on the reported issue and order timestamp.",
+   "inputs": {
+    "order_id": "O5243",
+    "customer_id": "C1205",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-HK-807",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-HK-807",
+      "name": "Pressure Cooker 5L",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-HK-802",
+      "name": "Floor Cleaner 1L",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-VG-405",
+      "name": "Coriander Bunch",
+      "perishable": 1,
+      "qty": 2
+     }
+    ],
+    "message": "Bhaiya mera pressure cooker (order O5243) ka lid toota hua aaya hai, seeti bhi fit nahi ho rahi. Paise wapas kar do please.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5243"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "damaged_item",
+       "priority_hint": "P2",
+       "language": "hinglish",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer reported a broken pressure cooker lid and faulty whistle for order O5243 and requested a refund.",
+       "kb_article_ids": [
+        "KB-002",
+        "KB-012"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "Damaged items can be reported within 7 days for non-perishable goods. The customer should provide the order ID and item details; photos are recommended for faster processing."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "damaged_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1205",
+       "order_id": "O5243",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-HK-807",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer reported a broken pressure cooker lid and faulty whistle for the Pressure Cooker 5L (SKU: SM-HK-807) in order O5243 and requested a refund."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5243"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-HK-807",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 2311.58,
+    "escalate": false,
+    "refund_method": "original_payment_5_7_working_days",
+    "reasons": [
+     "The item is within the 168-hour refund window for non-perishable goods.",
+     "The claim amount does not exceed the threshold for escalation.",
+     "The customer has no recent refund history requiring escalation."
+    ]
+   }
+  }
+ ]
+}

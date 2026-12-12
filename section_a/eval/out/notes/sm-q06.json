@@ -1,0 +1,403 @@
+{
+ "case_id": "sm-q06",
+ "as_of": "2026-12-01T10:00:00+05:30",
+ "notes": [
+  {
+   "agent": "orchestrator",
+   "key": "id_hints",
+   "value": {
+    "order_ids": [
+     "O5150"
+    ]
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "as_of",
+   "value": {
+    "value": "2026-12-01T10:00:00+05:30",
+    "given": true
+   }
+  },
+  {
+   "agent": "orchestrator",
+   "key": "plan",
+   "value": [
+    "triage_agent",
+    "account_agent",
+    "policy_agent"
+   ]
+  },
+  {
+   "agent": "triage_agent",
+   "key": "result",
+   "value": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer received a different brand of rice instead of the 5kg Basmati Rice ordered in O5150.",
+    "kb_article_ids": [
+     "KB-004",
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "For wrong items, we refund the billed price of the item that was ordered. The customer can keep the incorrect item as we do not schedule pickups for items under Rs 1,000."
+   }
+  },
+  {
+   "agent": "triage_agent",
+   "key": "category",
+   "value": "wrong_item"
+  },
+  {
+   "agent": "account_agent",
+   "key": "result",
+   "value": {
+    "customer_id": "C1112",
+    "order_id": "O5150",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer received a different brand of rice instead of the Basmati Rice 5kg (SKU: SM-ST-602) ordered in O5150."
+   }
+  },
+  {
+   "agent": "account_agent",
+   "key": "focus_order",
+   "value": "O5150"
+  },
+  {
+   "agent": "orchestrator",
+   "key": "claim",
+   "value": {
+    "items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false
+   }
+  },
+  {
+   "agent": "policy_agent",
+   "key": "result",
+   "value": {
+    "refund_eligible": true,
+    "refund_amount_inr": 633.67,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": [
+     "The item is within the 168-hour refund window.",
+     "The claim does not meet the criteria for escalation."
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "from": "orchestrator",
+   "to": "triage_agent",
+   "goal": "Identify the issue as 'wrong_item' and retrieve the relevant refund policy for incorrect product deliveries.",
+   "inputs": {
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5150"
+     ]
+    },
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "triage_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "category": "wrong_item",
+    "priority_hint": "P2",
+    "language": "english",
+    "clear": true,
+    "clarifying_question": null,
+    "claim_summary": "Customer received a different brand of rice instead of the 5kg Basmati Rice ordered in O5150.",
+    "kb_article_ids": [
+     "KB-004",
+     "KB-025"
+    ],
+    "answerable_from_kb": true,
+    "kb_answer_summary": "For wrong items, we refund the billed price of the item that was ordered. The customer can keep the incorrect item as we do not schedule pickups for items under Rs 1,000."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "account_agent",
+   "goal": "Verify order O5150 and confirm the purchase of Basmati Rice 5kg.",
+   "inputs": {
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "id_hints": {
+     "order_ids": [
+      "O5150"
+     ]
+    },
+    "category": "wrong_item",
+    "triage": "Customer received a different brand of rice instead of the 5kg Basmati Rice ordered in O5150.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer received a different brand of rice instead of the 5kg Basmati Rice ordered in O5150.",
+       "kb_article_ids": [
+        "KB-004",
+        "KB-025"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "For wrong items, we refund the billed price of the item that was ordered. The customer can keep the incorrect item as we do not schedule pickups for items under Rs 1,000."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     }
+    ]
+   }
+  },
+  {
+   "from": "account_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "customer_id": "C1112",
+    "order_id": "O5150",
+    "found": true,
+    "order_status": "delivered",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "refund_ids": [],
+    "needs_clarification": false,
+    "clarifying_question": null,
+    "summary": "Customer received a different brand of rice instead of the Basmati Rice 5kg (SKU: SM-ST-602) ordered in O5150."
+   }
+  },
+  {
+   "from": "orchestrator",
+   "to": "policy_agent",
+   "goal": "Determine eligibility for a refund based on the reported wrong item and the time elapsed since delivery.",
+   "inputs": {
+    "order_id": "O5150",
+    "customer_id": "C1112",
+    "as_of": "2026-12-01T10:00:00+05:30",
+    "claimed_items": [
+     {
+      "sku": "SM-ST-602",
+      "qty": 1
+     }
+    ],
+    "whole_order": false,
+    "order_items": [
+     {
+      "sku": "SM-ST-602",
+      "name": "Basmati Rice 5kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-603",
+      "name": "Chakki Atta 10kg",
+      "perishable": 0,
+      "qty": 1
+     },
+     {
+      "sku": "SM-ST-607",
+      "name": "Goda Masala 100g",
+      "perishable": 0,
+      "qty": 1
+     }
+    ],
+    "message": "I ordered Basmati Rice 5kg in O5150 but got a 5kg bag of some other cheap rice instead. Please refund the basmati.",
+    "shared_notes": [
+     {
+      "agent": "orchestrator",
+      "key": "id_hints",
+      "value": {
+       "order_ids": [
+        "O5150"
+       ]
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "as_of",
+      "value": {
+       "value": "2026-12-01T10:00:00+05:30",
+       "given": true
+      }
+     },
+     {
+      "agent": "orchestrator",
+      "key": "plan",
+      "value": [
+       "triage_agent",
+       "account_agent",
+       "policy_agent"
+      ]
+     },
+     {
+      "agent": "triage_agent",
+      "key": "result",
+      "value": {
+       "category": "wrong_item",
+       "priority_hint": "P2",
+       "language": "english",
+       "clear": true,
+       "clarifying_question": null,
+       "claim_summary": "Customer received a different brand of rice instead of the 5kg Basmati Rice ordered in O5150.",
+       "kb_article_ids": [
+        "KB-004",
+        "KB-025"
+       ],
+       "answerable_from_kb": true,
+       "kb_answer_summary": "For wrong items, we refund the billed price of the item that was ordered. The customer can keep the incorrect item as we do not schedule pickups for items under Rs 1,000."
+      }
+     },
+     {
+      "agent": "triage_agent",
+      "key": "category",
+      "value": "wrong_item"
+     },
+     {
+      "agent": "account_agent",
+      "key": "result",
+      "value": {
+       "customer_id": "C1112",
+       "order_id": "O5150",
+       "found": true,
+       "order_status": "delivered",
+       "claimed_items": [
+        {
+         "sku": "SM-ST-602",
+         "qty": 1
+        }
+       ],
+       "whole_order": false,
+       "refund_ids": [],
+       "needs_clarification": false,
+       "clarifying_question": null,
+       "summary": "Customer received a different brand of rice instead of the Basmati Rice 5kg (SKU: SM-ST-602) ordered in O5150."
+      }
+     },
+     {
+      "agent": "account_agent",
+      "key": "focus_order",
+      "value": "O5150"
+     },
+     {
+      "agent": "orchestrator",
+      "key": "claim",
+      "value": {
+       "items": [
+        {
+         "sku": "SM-ST-602",
+         "qty": 1
+        }
+       ],
+       "whole_order": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "from": "policy_agent",
+   "to": "orchestrator",
+   "goal": "result",
+   "inputs": {
+    "refund_eligible": true,
+    "refund_amount_inr": 633.67,
+    "escalate": false,
+    "refund_method": "instant_wallet",
+    "reasons": [
+     "The item is within the 168-hour refund window.",
+     "The claim does not meet the criteria for escalation."
+    ]
+   }
+  }
+ ]
+}
