@@ -100,7 +100,7 @@
     "refund_method": "original_payment_5_7_working_days",
     "reasons": [
      "Item SM-ST-604 is within the 168-hour refund window.",
-     "Claim amount is within normal limits for this customer."
+     "Claim amount is within normal limits for customer C1152."
     ]
    }
   }
@@ -401,7 +401,7 @@
     "refund_method": "original_payment_5_7_working_days",
     "reasons": [
      "Item SM-ST-604 is within the 168-hour refund window.",
-     "Claim amount is within normal limits for this customer."
+     "Claim amount is within normal limits for customer C1152."
     ]
    }
   }

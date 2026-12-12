@@ -71,7 +71,8 @@ hard-coded (the servers read whatever is in the four tables and the docs folder)
 ```bash
 make eval      # = python -m eval.run_eval  -> eval/results.json (+ eval/out/ traces)
 make score     # re-score eval/out/ without calling the LLM again
-make test      # pytest: rules unit tests + the three MCP servers over stdio (no LLM needed)
+make test      # pytest, no LLM needed: rules, the three MCP servers over stdio, a dead-LLM +
+               # flaky-tool batch, and a scripted 'lazy small model' for the policy guardrail
 ```
 
 `eval/results.json` holds answer accuracy, correct abstained answers, sub-agent accuracy, tool-choice
@@ -96,8 +97,9 @@ line under [eval/out/](eval/out/).
 
 * Per field on the 16 answered cases: category, priority, refund_eligible and refund_amount_inr are all 1.00.
 * LLM calls per case: 7.55 on average, 10 at most (q09, q17, q19), so no case hit the cap early.
-* 87 MCP calls, 0 tool errors, 0 retries.
-* About 30 s per case. Most of that is the 4 s gap between calls (`LLM_MIN_INTERVAL_S=4`), which
+* 87 MCP calls, 0 tool errors, 0 retries. The policy guardrail (see below) never fired: Gemini
+  always called the rules tools itself.
+* About 33 s per case. Most of that is the 4 s gap between calls (`LLM_MIN_INTERVAL_S=4`), which
   keeps the free tier under its rate limit.
 * Precision is below 1 because triage sometimes cites a second, related article (for example KB-001
   refund windows next to KB-002 damaged items) or the Hinglish twin of the same article (KB-012).
@@ -121,7 +123,8 @@ own test set", not as a production accuracy figure.
 5. **Reply** (last LLM call). The orchestrator combines everything and writes a reply of at most 100 words.
 
 Agents only see their own server's tools, and they choose the tool and its arguments themselves.
-Nothing maps a case type to a tool. Each sub-agent runs a normal tool-calling loop. Small models that
+Nothing maps a case type to a tool, with one stated exception: the policy guardrail described under
+"Fallback for small models" below. Each sub-agent runs a normal tool-calling loop. Small models that
 print a tool call as JSON text instead of using the tools API are handled too.
 
 ### Rules (refund_policy server, [servers/rules.py](servers/rules.py))
@@ -176,8 +179,18 @@ With small local models (we tested llama3.2 3B), the account agent sometimes fai
 to SKUs. When the model gives no usable `claimed_items`, or claims every line of a multi-line order,
 the orchestrator matches product words in the message against the order's item names. A small
 Hinglish lexicon covers words like tamatar, palak, ande and doodh, and phrases like "pura order" or
-"one of the two trays" adjust the claim. This only feeds the claim that `policy_agent` sends to the
-rules tools. It never decides money or eligibility.
+"one of the two trays" adjust the claim. When the model's mapping is thrown away, its quantities
+are too. This only feeds the claim that `policy_agent` sends to the rules tools. It never decides
+money or eligibility.
+
+The second problem we saw with llama3.2 3B: `policy_agent` sometimes answers from the prompt alone,
+with a made-up amount and no tool call. So after the policy step the orchestrator checks the case
+file. If no `compute_refund_amount` result covers the claimed lines, it calls that tool itself with
+the resolved claim. If a refund is due and `escalation_check` was skipped, it calls that too. Both
+calls go through the same hub (retries, trace) and are preceded by a `plan` event whose revision
+starts with `policy guardrail`, so they are easy to spot in a trace. The model's own numbers are
+never used. [tests/test_small_model_guardrails.py](tests/test_small_model_guardrails.py) replays
+this behaviour with a scripted model, and it fails if the guardrail is switched off.
 
 ## Traces
 
@@ -240,7 +253,7 @@ servers/        helpdesk_kb.py, crm_db.py, refund_policy.py (MCP stdio servers),
 scripts/        generate_data.py, kb_articles.py
 data/           saathi_mart.db, docs/, cases.jsonl
 eval/           run_eval.py, results.json, out/ (results + traces of the last eval run)
-tests/          test_rules.py, test_servers.py
+tests/          test_rules.py, test_servers.py, test_robustness.py, test_small_model_guardrails.py
 ```
 
 ## Known limits

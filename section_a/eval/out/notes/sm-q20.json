@@ -1,6 +1,6 @@
 {
  "case_id": "sm-q20",
- "as_of": "2026-12-12T17:27:30+05:30",
+ "as_of": "2026-12-12T17:48:05+05:30",
  "notes": [
   {
    "agent": "orchestrator",
@@ -11,7 +11,7 @@
    "agent": "orchestrator",
    "key": "as_of",
    "value": {
-    "value": "2026-12-12T17:27:30+05:30",
+    "value": "2026-12-12T17:48:05+05:30",
     "given": false
    }
   },
@@ -31,12 +31,12 @@
     "language": "english",
     "clear": true,
     "clarifying_question": null,
-    "claim_summary": "Customer wants to know how to change the delivery slot for an existing order.",
+    "claim_summary": "Customer is asking how to change the delivery slot for an existing order.",
     "kb_article_ids": [
      "KB-015"
     ],
     "answerable_from_kb": true,
-    "kb_answer_summary": "You can change your delivery slot by opening the order in the app and tapping 'Change slot'. This is possible up to 60 minutes before the current slot starts. After that, the order is being packed and the slot cannot be changed."
+    "kb_answer_summary": "You can change your delivery slot by opening the order in the app and tapping 'Change slot' up to 60 minutes before the current slot starts. If it is within 60 minutes, the order is already being packed and the slot cannot be changed."
    }
   },
   {
@@ -52,7 +52,7 @@
    "goal": "Identify the category as 'other' and retrieve the help-desk article regarding delivery slot modifications.",
    "inputs": {
     "message": "How can I change my delivery slot after I have already placed the order?",
-    "as_of": "2026-12-12T17:27:30+05:30",
+    "as_of": "2026-12-12T17:48:05+05:30",
     "id_hints": {},
     "shared_notes": [
      {
@@ -64,7 +64,7 @@
       "agent": "orchestrator",
       "key": "as_of",
       "value": {
-       "value": "2026-12-12T17:27:30+05:30",
+       "value": "2026-12-12T17:48:05+05:30",
        "given": false
       }
      },
@@ -88,12 +88,12 @@
     "language": "english",
     "clear": true,
     "clarifying_question": null,
-    "claim_summary": "Customer wants to know how to change the delivery slot for an existing order.",
+    "claim_summary": "Customer is asking how to change the delivery slot for an existing order.",
     "kb_article_ids": [
      "KB-015"
     ],
     "answerable_from_kb": true,
-    "kb_answer_summary": "You can change your delivery slot by opening the order in the app and tapping 'Change slot'. This is possible up to 60 minutes before the current slot starts. After that, the order is being packed and the slot cannot be changed."
+    "kb_answer_summary": "You can change your delivery slot by opening the order in the app and tapping 'Change slot' up to 60 minutes before the current slot starts. If it is within 60 minutes, the order is already being packed and the slot cannot be changed."
    }
   }
  ]

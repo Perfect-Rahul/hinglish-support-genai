@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.1-flash-lite",
   "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-  "run_at": "2026-12-12T11:57:48+00:00",
+  "run_at": "2026-12-12T12:18:22+00:00",
   "n_cases": 20,
   "answer_accuracy": 1.0,
   "correct_abstained": 1.0,

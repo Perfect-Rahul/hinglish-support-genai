@@ -188,8 +188,10 @@ class Orchestrator:
                                   "order_items": [{k: i[k] for k in ("sku", "name", "perishable", "qty")}
                                                   for i in order.get("items", [])],
                                   "message": case.text}, reserve=1)
-            if any(not t.ok for t in case.tools if t.agent == "policy_agent") and \
-                    not case.last("compute_refund_amount") and not case.last("check_refund_eligibility"):
+            await self._policy_guardrail(case, facts["order_id"], order.get("customer_id"),
+                                         acc.get("claimed_items") or [], bool(acc.get("whole_order")))
+            if any(not t.ok for t in case.tools if self.hub.tools.get(t.tool, {}).get("server") == "refund_policy") \
+                    and not case.last("compute_refund_amount") and not case.last("check_refund_eligibility"):
                 return self._finish(case, "abstained", facts,
                                     reason="the refund rules service failed after retries; not guessing")
             facts.update(self._decision(case, facts["order_id"], acc.get("claimed_items") or [],
@@ -290,6 +292,46 @@ class Orchestrator:
         if len(orders) == 1:
             return next(iter(orders))
         return next(iter(orders), None) if orders else (next(iter(refunds.values()))["order_id"] if refunds else None)
+
+    async def _policy_guardrail(self, case: CaseFile, order_id: str, customer_id: str | None,
+                                claimed: list[dict], whole: bool) -> None:
+        """Apply the rules tools ourselves if policy_agent came back without them.
+
+        Small models (llama3.2 3B in our runs) sometimes answer the policy step from the prompt
+        alone, with no tool call. Money must come from compute_refund_amount, so when no result
+        covers the claimed lines, the orchestrator calls it with the resolved claim; when a refund
+        is due and escalation_check was skipped, it calls that too. Both calls are traced like any
+        other and logged with a plan revision.
+        """
+        same = (lambda t: str(t.result.get("order_id", "")).upper() == order_id.upper())
+        want = {str(c["sku"]) for c in claimed}
+
+        def covering() -> dict | None:
+            for t in reversed(case.tools):
+                if t.tool != "compute_refund_amount" or not t.ok or not t.result.get("found") or not same(t):
+                    continue
+                skus = {l["sku"] for l in t.result.get("lines", [])}
+                if (whole and (t.result.get("whole_order_refund") or not want)) or (want and want <= skus):
+                    return t.result
+            return None
+
+        comp = covering()
+        if comp is None:
+            case.trace.log(self.name, "plan", args={"revision": "policy guardrail: compute_refund_amount",
+                                                     "why": "policy_agent returned without a refund computation "
+                                                            "for the claimed lines"})
+            args: dict[str, Any] = {"order_id": order_id, "whole_order": whole}
+            if claimed and not whole:
+                args["items"] = [{"sku": c["sku"], "qty": int(c["qty"])} for c in claimed]
+            await self.hub.call(case, self.name, "compute_refund_amount", args)
+            comp = covering()
+        if comp and float(comp.get("refund_amount_inr") or 0) > 0 and not case.last("escalation_check"):
+            case.trace.log(self.name, "plan", args={"revision": "policy guardrail: escalation_check",
+                                                     "why": "a refund is due but escalation was not checked"})
+            esc_args: dict[str, Any] = {"claim_amount_inr": comp["refund_amount_inr"], "order_id": order_id}
+            if customer_id:
+                esc_args["customer_id"] = customer_id
+            await self.hub.call(case, self.name, "escalation_check", esc_args)
 
     def _decision(self, case: CaseFile, order_id: str, claimed: list[dict], whole: bool,
                   order_items: list[dict]) -> dict:
@@ -584,8 +626,7 @@ def _resolve_claim(text: str, acc: dict, items: list[dict]) -> tuple[list[dict],
         return [{"sku": i["sku"], "qty": int(i["qty"])} for i in items], True
     llm_all = len(items) > 1 and len(claimed) == len(items)
     if guess and (not claimed or (llm_all and len(guess) < len(items))):
-        qty = {c["sku"]: c["qty"] for c in claimed}
-        claimed = [{"sku": g["sku"], "qty": qty.get(g["sku"], g["qty"])} for g in guess]
+        claimed = guess           # the model's mapping was unusable, so its quantities are not trusted either
     return claimed, False
 
 
